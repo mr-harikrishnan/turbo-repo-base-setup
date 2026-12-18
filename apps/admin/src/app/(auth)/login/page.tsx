@@ -1,9 +1,9 @@
-import { Button } from "@repo/ui/components/button";
+import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <Button>Login</Button>
-    </main>
+    <div className="flex min-h-screen items-center justify-center">
+      <LoginForm />
+    </div>
   );
 }

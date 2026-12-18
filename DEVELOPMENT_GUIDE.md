@@ -1,4 +1,4 @@
-### Zod
+### Zod ----------------
 
 - Package: `zod`
 - Installation: `pnpm --filter admin add zod`
@@ -30,7 +30,7 @@ update the following files:
 | `apps/admin/src/config/env.ts` | Add the Zod validation schema and process.env mapping |
 | `apps/admin/turbo.json`        | Declare the variable in the relevant task's env array |
 
-===========
+
 
 ### Shared UI Package
 
@@ -39,7 +39,7 @@ update the following files:
 - Components: Button, Card, Code (existing); Input, Dialog, Select, etc. (planned).
 - Connection: `"@repo/ui": "workspace:*"` in the application's package.json.
 
-### Usage
+ # Usage
 
 Import and use shared components inside the application:
 
@@ -49,14 +49,14 @@ import { Button } from "@repo/ui/button";
 
 Changes to shared components reflect in applications using them.
 
-========
 
 
-## shadcn/ui Component Management
+
+###### shadcn/ui Component Management
 
 All shadcn/ui commands should be executed from the workspace root.
 
-### 1. Shared UI Components
+  # 1. Shared UI Components
 
 To add a reusable component across multiple applications, use:
 
@@ -72,7 +72,7 @@ Root `package.json` script:
 
 Component location: `packages/ui/src/components/`
 
-### 2. Application-Specific Components
+  # 2. Application-Specific Components
 
 To add a component specifically for the admin application, define the following script in the root `package.json`:
 
@@ -88,7 +88,7 @@ pnpm ui:admin calendar
 
 Expected component location: `apps/admin/src/components/ui/`
 
-### 3. Future Applications
+  # 3. Future Applications
 
 When a new application is added to the monorepo, configure its own `components.json` and add an application-specific script in the root `package.json`.
 
@@ -115,4 +115,23 @@ Expected component location: `apps/student/src/components/ui/`
 - Verify component destinations and imports after adding components.
 
 
-==================
+
+### Mongoose
+
+- Package: `mongoose`
+- Installation: `pnpm --filter admin add mongoose`
+- Reason: MongoDB connection, schema, models, and database operations.
+
+### bcrypt
+
+- Package: `bcrypt`
+- Installation: `pnpm --filter admin add bcrypt`
+- Types: `pnpm --filter admin add -D @types/bcrypt`
+- Reason: Secure password hashing and verification.
+
+### JSON Web Token (JWT)
+
+- Package: `jsonwebtoken`
+- Installation: `pnpm --filter admin add jsonwebtoken`
+- Types: `pnpm --filter admin add -D @types/jsonwebtoken`
+- Reason: Authentication token generation and verification.

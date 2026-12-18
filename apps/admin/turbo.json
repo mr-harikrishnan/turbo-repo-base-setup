@@ -2,7 +2,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["APP_URL", "MONGODB_URI", "JWT_SECRET"]
+      "env": ["APP_URL", "MONGODB_URI", "JWT_SECRET","NODE_ENV"]
     }
   }
 }
