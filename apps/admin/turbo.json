@@ -1,0 +1,8 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": ["APP_URL", "MONGODB_URI", "JWT_SECRET"]
+    }
+  }
+}
