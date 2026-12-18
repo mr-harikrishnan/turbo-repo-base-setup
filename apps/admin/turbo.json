@@ -2,7 +2,11 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["APP_URL", "MONGODB_URI", "JWT_SECRET","NODE_ENV"]
+      "env": ["APP_URL", "MONGODB_URI", "JWT_SECRET", "NODE_ENV"]
+    },
+    "seed:admin": {
+      "cache": false,
+      "env": ["SEED_ADMIN_NAME", "SEED_ADMIN_EMAIL", "SEED_ADMIN_PASSWORD"]
     }
   }
 }

@@ -1,7 +1,6 @@
 // Data Access Layer (DAL)
 // A server-side function to verify whether the logged-in user is valid and authorized.
 
-
 import "server-only";
 import { connection } from "next/server";
 import { cache } from "react";
@@ -13,39 +12,39 @@ import { UserModel } from "@/models/user.model";
 import { UserRole } from "@/enums/user-role.enum";
 
 export const getCurrentUser = cache(async () => {
-    // Execute authentication at request time to avoid JWT prerendering errors.
-    await connection();
-    
-    const token = await getSession();
+  // Execute authentication at request time to avoid JWT prerendering errors.
+  await connection();
 
-    if (!token) return null;
+  const token = await getSession();
 
-    const payload = verifyToken(token);
+  if (!token) return null;
 
-    if (!payload) return null;
+  const payload = verifyToken(token);
 
-    await connectDB();
+  if (!payload) return null;
 
-    const user = await UserModel.findOne({
-        _id: payload.sub,
-        isActive: true,
-        role: UserRole.ADMIN,
-    }).select("name email role");
+  await connectDB();
 
-    if (!user) return null;
+  const user = await UserModel.findOne({
+    _id: payload.sub,
+    isActive: true,
+    role: UserRole.ADMIN,
+  }).select("name email role");
 
-    return {
-        id: user._id.toString(),
-        name: user.name,
-        email: user.email,
-        role: user.role,
-    };
+  if (!user) return null;
+
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
 });
 
 export async function requireAuth() {
-    const user = await getCurrentUser();
+  const user = await getCurrentUser();
 
-    if (!user) redirect("/login");
+  if (!user) redirect("/login");
 
-    return user;
+  return user;
 }

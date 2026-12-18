@@ -8,8 +8,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check-types": "turbo run check-types",
-    "ui:add": "shadcn add --cwd apps/admin",
-    "ui:admin": "shadcn add --cwd apps/admin --path src/components/ui"
+    "ui:add": "shadcn add --cwd apps/admin"
   },
   "devDependencies": {
     "prettier": "3.9.6",
